@@ -3,7 +3,7 @@
 import { useEffect, useRef } from 'react';
 import { PhotoPlaceholder } from '@/components/ui/PhotoPlaceholder';
 import { ScrollReveal } from '@/components/ui/ScrollReveal';
-import { AMENITIES, SPACE_CAPTIONS } from '@/lib/data';
+import { AMENITIES, SPACE_PHOTOS } from '@/lib/data';
 
 function SpaceGallery() {
   const wrapRef = useRef<HTMLDivElement | null>(null);
@@ -25,7 +25,7 @@ function SpaceGallery() {
       if (Math.abs(p - lastP) < 0.001) return;
       lastP = p;
       if (trackRef.current) {
-        trackRef.current.style.transform = `translate3d(${-p * SPACE_CAPTIONS.length * 30}vw, 0, 0)`;
+        trackRef.current.style.transform = `translate3d(${-p * SPACE_PHOTOS.length * 30}vw, 0, 0)`;
       }
       const offset = (p - 0.5) * 40;
       for (let i = 0; i < figRefs.current.length; i++) {
@@ -64,7 +64,7 @@ function SpaceGallery() {
             padding: '0 clamp(20px, 4vw, 64px)',
           }}
         >
-          {SPACE_CAPTIONS.map((c, i) => (
+          {SPACE_PHOTOS.map((photo, i) => (
             <figure
               key={i}
               ref={(node) => {
@@ -74,9 +74,11 @@ function SpaceGallery() {
             >
               <PhotoPlaceholder
                 num={String(i + 1).padStart(2, '0')}
-                label={c}
+                label={photo.caption}
                 ratio="4/5"
                 accent={i % 2 ? '#C4E052' : '#B8D8C8'}
+                src={photo.src}
+                alt={photo.caption}
               />
               <figcaption className="flex justify-between items-baseline mt-3.5 px-1.5">
                 <span
@@ -89,7 +91,7 @@ function SpaceGallery() {
                   className="soda-editorial text-right max-w-[70%]"
                   style={{ color: '#2D2D2D', fontSize: 15 }}
                 >
-                  {c}
+                  {photo.caption}
                 </span>
               </figcaption>
             </figure>

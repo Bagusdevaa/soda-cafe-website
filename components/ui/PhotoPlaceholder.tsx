@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react';
+import { FallbackImage } from './FallbackImage';
 
 interface PhotoPlaceholderProps {
   label: string;
@@ -7,6 +8,8 @@ interface PhotoPlaceholderProps {
   accent?: string;
   style?: CSSProperties;
   num?: string;
+  src?: string;
+  alt?: string;
 }
 
 export function PhotoPlaceholder({
@@ -16,6 +19,8 @@ export function PhotoPlaceholder({
   accent = 'var(--soda-mint-token, #B8D8C8)',
   style,
   num,
+  src,
+  alt,
 }: PhotoPlaceholderProps) {
   const id = `pg-${(num || label).replace(/[^a-z0-9]/gi, '')}`;
   return (
@@ -84,6 +89,20 @@ export function PhotoPlaceholder({
           {label}
         </div>
       </div>
+      {src && (
+        <FallbackImage
+          src={src}
+          alt={alt || label}
+          style={{
+            position: 'absolute',
+            inset: 0,
+            width: '100%',
+            height: '100%',
+            objectFit: 'cover',
+            zIndex: 2,
+          }}
+        />
+      )}
     </div>
   );
 }

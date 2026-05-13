@@ -1,3 +1,4 @@
+import { FallbackImage } from '@/components/ui/FallbackImage';
 import { SodaLogo } from '@/components/ui/SodaLogo';
 import { FOOTER_NAV, IG_POSTS, SODA_INFO } from '@/lib/data';
 import { SODA_LINKS } from '@/lib/constants';
@@ -44,7 +45,7 @@ export function Footer() {
         </div>
 
         <div className="grid grid-cols-3 sm:grid-cols-6 gap-3 py-8">
-          {IG_POSTS.map((cap, i) => (
+          {IG_POSTS.map((post, i) => (
             <a
               key={i}
               href={SODA_LINKS.instagram}
@@ -66,18 +67,6 @@ export function Footer() {
                   border: '1px solid rgba(245,247,242,0.06)',
                 }}
               >
-                <div
-                  className="font-mono absolute"
-                  style={{
-                    bottom: 8,
-                    left: 10,
-                    fontSize: 9,
-                    color: 'rgba(245,247,242,0.55)',
-                    letterSpacing: '0.1em',
-                  }}
-                >
-                  {cap}
-                </div>
                 <svg
                   width="100%"
                   height="100%"
@@ -98,6 +87,31 @@ export function Footer() {
                     fill="rgba(184,216,200,0.35)"
                   />
                 </svg>
+                <FallbackImage
+                  src={post.src}
+                  alt={post.caption}
+                  style={{
+                    position: 'absolute',
+                    inset: 0,
+                    width: '100%',
+                    height: '100%',
+                    objectFit: 'cover',
+                  }}
+                />
+                <div
+                  className="font-mono absolute"
+                  style={{
+                    bottom: 8,
+                    left: 10,
+                    fontSize: 9,
+                    color: 'rgba(245,247,242,0.85)',
+                    letterSpacing: '0.1em',
+                    textShadow: '0 1px 4px rgba(0,0,0,0.5)',
+                    zIndex: 3,
+                  }}
+                >
+                  {post.caption}
+                </div>
               </div>
             </a>
           ))}

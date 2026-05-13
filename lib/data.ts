@@ -120,22 +120,32 @@ export const METRICS: Metric[] = [
   { value: 4.8, suffix: '★', label: 'Average rating', decimal: 1 },
 ];
 
-export const SPACE_CAPTIONS: string[] = [
-  'The main hall — concrete, mint, and a single sun stripe.',
-  'Bar at the back — brass rail, lime stools, slow ice.',
-  'Terrace — open to the breeze, closed to the world.',
-  'Counter — first stop, last temptation.',
-  'Garden booth — green on green on green.',
-  'Window seat — for one, for the morning.',
+export interface SpacePhoto {
+  src: string;
+  caption: string;
+}
+
+export const SPACE_PHOTOS: SpacePhoto[] = [
+  { src: '/images/space/01.jpg', caption: 'The main hall — concrete, mint, and a single sun stripe.' },
+  { src: '/images/space/02.jpg', caption: 'Bar at the back — brass rail, lime stools, slow ice.' },
+  { src: '/images/space/03.jpg', caption: 'Terrace — open to the breeze, closed to the world.' },
+  { src: '/images/space/04.jpg', caption: 'Counter — first stop, last temptation.' },
+  { src: '/images/space/05.jpg', caption: 'Garden booth — green on green on green.' },
+  { src: '/images/space/06.jpg', caption: 'Window seat — for one, for the morning.' },
 ];
 
-export const IG_POSTS: string[] = [
-  'Wagyu burger / 04 May',
-  'Brunch table 06 / 03 May',
-  'Sunday set 02 May',
-  'Terrace · 18:42 / 01 May',
-  'Syrniki, three ways / 28 Apr',
-  'New cocktails / 24 Apr',
+export interface IgPost {
+  src: string;
+  caption: string;
+}
+
+export const IG_POSTS: IgPost[] = [
+  { src: '/images/instagram/01.jpg', caption: 'Wagyu burger / 04 May' },
+  { src: '/images/instagram/02.jpg', caption: 'Brunch table 06 / 03 May' },
+  { src: '/images/instagram/03.jpg', caption: 'Sunday set 02 May' },
+  { src: '/images/instagram/04.jpg', caption: 'Terrace · 18:42 / 01 May' },
+  { src: '/images/instagram/05.jpg', caption: 'Syrniki, three ways / 28 Apr' },
+  { src: '/images/instagram/06.jpg', caption: 'New cocktails / 24 Apr' },
 ];
 
 export const FRANCHISE_FACTS: Array<[string, string]> = [
