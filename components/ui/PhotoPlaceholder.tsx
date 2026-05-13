@@ -27,17 +27,13 @@ export function PhotoPlaceholder({
     <div
       data-cursor="image"
       data-cursor-label="view"
+      className={`relative rounded-[18px] overflow-hidden ${
+        dark
+          ? 'bg-[linear-gradient(135deg,theme(colors.soda.deep)_0%,theme(colors.soda.forest)_60%,theme(colors.soda.deep)_100%)] border border-soda-foam/10'
+          : 'bg-[linear-gradient(135deg,theme(colors.soda.fizz)_0%,#D6E7CC_70%,theme(colors.soda.mint)_100%)] border border-soda-mint/40'
+      }`}
       style={{
-        position: 'relative',
         aspectRatio: ratio,
-        borderRadius: 18,
-        overflow: 'hidden',
-        background: dark
-          ? 'linear-gradient(135deg, #1A3A2A 0%, #2D4A3A 60%, #1A3A2A 100%)'
-          : 'linear-gradient(135deg, #E8F0E5 0%, #D6E7CC 70%, #B8D8C8 100%)',
-        border: dark
-          ? '1px solid rgba(245,247,242,0.10)'
-          : '1px solid rgba(184,216,200,0.40)',
         ...style,
       }}
     >
@@ -46,7 +42,7 @@ export function PhotoPlaceholder({
         height="100%"
         viewBox="0 0 400 250"
         preserveAspectRatio="none"
-        style={{ position: 'absolute', inset: 0, opacity: dark ? 0.25 : 0.45 }}
+        className={`absolute inset-0 ${dark ? 'opacity-25' : 'opacity-[0.45]'}`}
         aria-hidden="true"
       >
         <defs>
@@ -61,30 +57,15 @@ export function PhotoPlaceholder({
         <circle cx="240" cy="200" r="20" fill="none" stroke={accent} strokeOpacity="0.18" />
       </svg>
       <div
-        style={{
-          position: 'absolute',
-          inset: 0,
-          display: 'flex',
-          flexDirection: 'column',
-          justifyContent: 'space-between',
-          padding: 18,
-        }}
+        className="absolute inset-0 flex flex-col justify-between p-[18px]"
       >
         <div
-          className="soda-label"
-          style={{
-            color: dark ? 'rgba(245,247,242,0.5)' : 'rgba(26,58,42,0.55)',
-          }}
+          className={`soda-label ${dark ? 'text-soda-foam/50' : 'text-soda-deep/55'}`}
         >
           {num ? `№ ${num}` : 'PHOTO'}
         </div>
         <div
-          className="soda-editorial"
-          style={{
-            fontSize: 'clamp(13px, 1.1vw, 16px)',
-            color: dark ? 'rgba(245,247,242,0.6)' : 'rgba(26,58,42,0.6)',
-            maxWidth: '70%',
-          }}
+          className={`soda-editorial text-[clamp(13px,1.1vw,16px)] max-w-[70%] ${dark ? 'text-soda-foam/60' : 'text-soda-deep/60'}`}
         >
           {label}
         </div>
@@ -93,14 +74,7 @@ export function PhotoPlaceholder({
         <FallbackImage
           src={src}
           alt={alt || label}
-          style={{
-            position: 'absolute',
-            inset: 0,
-            width: '100%',
-            height: '100%',
-            objectFit: 'cover',
-            zIndex: 2,
-          }}
+          className="absolute inset-0 w-full h-full object-cover z-[2]"
         />
       )}
     </div>

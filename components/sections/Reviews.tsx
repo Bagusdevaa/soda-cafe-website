@@ -35,72 +35,44 @@ function ReviewCard({
       style={style}
     >
       <GlassCard
-        style={{
-          padding: '22px 24px',
-          height: '100%',
-          background: 'rgba(232, 240, 229, 0.6)',
-          display: 'flex',
-          flexDirection: 'column',
-        }}
+        className="px-6 py-[22px] h-full bg-soda-fizz/60 flex flex-col"
       >
         <div className="flex justify-between items-start mb-2.5">
           <div className="flex gap-[3px]">
             {Array.from({ length: r.stars }).map((_, k) => (
               <span
                 key={k}
-                className="inline-block"
-                style={{
-                  width: 7,
-                  height: 7,
-                  borderRadius: '50%',
-                  background: '#FF6B5A',
-                }}
+                className="inline-block w-[7px] h-[7px] rounded-full bg-soda-coral"
               />
             ))}
           </div>
           {r.translated && (
             <span
-              className="font-mono uppercase"
-              style={{
-                fontSize: 9,
-                letterSpacing: '0.15em',
-                color: 'rgba(26,58,42,0.45)',
-              }}
+              className="font-mono uppercase text-[9px] tracking-wider4 text-soda-deep/45"
             >
               Translated · RU
             </span>
           )}
         </div>
         <p
-          className="soda-editorial flex-1 m-0"
-          style={{
-            color: '#2D2D2D',
-            fontSize: 'clamp(15px, 1.3vw, 18px)',
-            lineHeight: 1.45,
-          }}
+          className="soda-editorial flex-1 m-0 text-soda-charcoal text-[clamp(15px,1.3vw,18px)] leading-[1.45]"
         >
           &ldquo;{r.text}&rdquo;
         </p>
         <div className="mt-4 flex justify-between items-baseline">
-          <div className="soda-label" style={{ color: '#2D4A3A' }}>
+          <div className="soda-label text-soda-forest">
             — {r.author}
           </div>
         </div>
         {r.owner && (
           <div
-            className="mt-3.5 pt-3"
-            style={{ borderTop: '1px solid rgba(184,216,200,0.5)' }}
+            className="mt-3.5 pt-3 border-t border-soda-mint/50"
           >
-            <div className="soda-label mb-1" style={{ color: '#2D4A3A' }}>
+            <div className="soda-label mb-1 text-soda-forest">
               Owner reply
             </div>
             <div
-              className="font-body"
-              style={{
-                fontSize: 12,
-                color: '#9CABA2',
-                lineHeight: 1.5,
-              }}
+              className="font-body text-[12px] text-soda-mist leading-[1.5]"
             >
               {r.owner}
             </div>
@@ -115,30 +87,23 @@ export function Reviews() {
   return (
     <section
       id="sec-reviews"
-      style={{
-        background: '#F5F7F2',
-        padding: 'clamp(90px, 13vw, 160px) 0',
-        position: 'relative',
-        overflow: 'hidden',
-      }}
+      className="bg-soda-foam py-[clamp(90px,13vw,160px)] relative overflow-hidden"
     >
       <div className="soda-container">
         <header
-          className="grid items-end mb-14 gap-6 max-lg:grid-cols-1"
-          style={{ gridTemplateColumns: '1fr auto' }}
+          className="grid items-end mb-14 gap-6 max-lg:grid-cols-1 grid-cols-[1fr_auto]"
         >
           <div>
-            <div className="soda-label mb-[18px]" style={{ color: '#9CABA2' }}>
-              <span style={{ color: '#1A3A2A', marginRight: 14 }}>06</span>
+            <div className="soda-label mb-[18px] text-soda-mist">
+              <span className="text-soda-deep mr-[14px]">06</span>
               The Buzz
             </div>
             <h2
-              className="soda-display-h max-w-[720px]"
-              style={{ color: '#1A3A2A' }}
+              className="soda-display-h max-w-[720px] text-soda-deep"
             >
               <FizzyText text="2,890 reviews." />
               <br />
-              <span className="soda-editorial" style={{ color: '#2D4A3A' }}>
+              <span className="soda-editorial text-soda-forest">
                 Four point eight
               </span>{' '}
               stars.
@@ -146,26 +111,18 @@ export function Reviews() {
           </div>
           <div className="text-right">
             <div
-              className="soda-display"
-              style={{
-                fontSize: 'clamp(2rem, 3.6vw, 3rem)',
-                color: '#1A3A2A',
-              }}
+              className="soda-display text-[clamp(2rem,3.6vw,3rem)] text-soda-deep"
             >
-              <span style={{ color: '#FF6B5A' }}>★</span> 4.8
+              <span className="text-soda-coral">★</span> 4.8
             </div>
-            <div className="soda-label mt-1.5" style={{ color: '#9CABA2' }}>
+            <div className="soda-label mt-1.5 text-soda-mist">
               Google · Verified
             </div>
           </div>
         </header>
 
         <div
-          className="grid gap-5 max-lg:!grid-cols-1"
-          style={{
-            gridTemplateColumns: 'repeat(12, 1fr)',
-            gridAutoRows: 'minmax(180px, auto)',
-          }}
+          className="grid gap-5 max-lg:!grid-cols-1 grid-cols-12 auto-rows-[minmax(180px,auto)]"
         >
           {REVIEWS.map((r, i) => {
             const l = LAYOUT[i];

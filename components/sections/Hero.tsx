@@ -12,68 +12,36 @@ export function Hero() {
     <section
       id="top"
       data-bg="dark"
-      style={{
-        position: 'relative',
-        minHeight: '100vh',
-        overflow: 'hidden',
-        background: 'linear-gradient(180deg, #0D1F17 0%, #1A3A2A 100%)',
-        color: '#F5F7F2',
-      }}
+      className="relative min-h-screen overflow-hidden text-soda-foam bg-[linear-gradient(180deg,theme(colors.soda.midnight)_0%,theme(colors.soda.deep)_100%)]"
     >
       <div
         aria-hidden="true"
-        style={{
-          position: 'absolute',
-          inset: 0,
-          opacity: 0.5,
-          background:
-            'radial-gradient(ellipse 80% 60% at 70% 30%, rgba(196,224,82,0.18), transparent 60%), radial-gradient(ellipse 60% 80% at 20% 80%, rgba(184,216,200,0.18), transparent 60%)',
-        }}
+        className="absolute inset-0 opacity-50 bg-[radial-gradient(ellipse_80%_60%_at_70%_30%,theme(colors.soda.lime/18%),transparent_60%),radial-gradient(ellipse_60%_80%_at_20%_80%,theme(colors.soda.mint/18%),transparent_60%)]"
       />
       <div
         aria-hidden="true"
-        style={{
-          position: 'absolute',
-          top: '12%',
-          right: '8%',
-          width: 'min(420px, 40vw)',
-          height: 'min(420px, 40vw)',
-          borderRadius: '50%',
-          background:
-            'radial-gradient(circle, rgba(245,247,242,0.18), transparent 70%)',
-          filter: 'blur(20px)',
-        }}
+        className="absolute top-[12%] right-[8%] w-[min(420px,40vw)] h-[min(420px,40vw)] rounded-full bg-[radial-gradient(circle,theme(colors.soda.foam/18%),transparent_70%)] blur-[20px]"
       />
 
       <BubbleField count={26} />
 
       <div
-        className="soda-container relative z-[2] min-h-screen flex flex-col pb-[60px]"
-        style={{ paddingTop: 'clamp(140px, 16vh, 200px)' }}
+        className="soda-container relative z-[2] min-h-screen flex flex-col pb-[60px] pt-[clamp(140px,16vh,200px)]"
       >
         <motion.div
           initial="hidden"
           whileInView="show"
           viewport={{ once: true, amount: 0.18 }}
           variants={revealDelayed(0)}
-          style={{ marginBottom: 'auto' }}
+          className="mb-auto"
         >
-          <div className="soda-label" style={{ color: '#B8D8C8' }}>
-            <span
-              style={{
-                display: 'inline-block',
-                width: 28,
-                height: 1,
-                background: '#B8D8C8',
-                marginRight: 12,
-                verticalAlign: 'middle',
-              }}
-            />
+          <div className="soda-label text-soda-mint">
+            <span className="inline-block w-7 h-px bg-soda-mint mr-3 align-middle" />
             ULUWATU · PECATU · BALI
           </div>
         </motion.div>
 
-        <div className="grid gap-7" style={{ gridTemplateColumns: '1fr' }}>
+        <div className="grid gap-7 grid-cols-1">
           <FizzyText
             text="SODA"
             as="div"
@@ -85,31 +53,16 @@ export function Hero() {
             whileInView="show"
             viewport={{ once: true, amount: 0.18 }}
             variants={revealDelayed(0.16)}
-            className="flex flex-wrap items-baseline gap-[18px] font-display"
-            style={{
-              fontWeight: 500,
-              fontSize: 'clamp(1.6rem, 3.6vw, 2.8rem)',
-              letterSpacing: '-0.02em',
-              color: 'rgba(245,247,242,0.55)',
-            }}
+            className="flex flex-wrap items-baseline gap-[18px] font-display font-medium text-[clamp(1.6rem,3.6vw,2.8rem)] tracking-tighter5 text-soda-foam/55"
           >
             <span
-              className="soda-editorial"
-              style={{
-                color: 'rgba(245,247,242,0.55)',
-                fontWeight: 400,
-                fontSize: '0.9em',
-              }}
+              className="soda-editorial text-soda-foam/55 font-normal text-[0.9em]"
             >
               a place for
             </span>
             <RotatingWord
               words={ROTATING_WORDS}
-              style={{
-                minWidth: 'min(8ch, 60vw)',
-                color: '#C4E052',
-                fontWeight: 700,
-              }}
+              className="min-w-[min(8ch,60vw)] text-soda-lime font-bold"
             />
           </motion.div>
 
@@ -124,14 +77,12 @@ export function Hero() {
               {HERO_META.map((m) => (
                 <div key={m.label}>
                   <div
-                    className="soda-label"
-                    style={{ color: 'rgba(245,247,242,0.4)' }}
+                    className="soda-label text-soda-foam/40"
                   >
                     {m.label}
                   </div>
                   <div
-                    className="font-mono mt-1"
-                    style={{ fontSize: 14, color: '#F5F7F2' }}
+                    className="font-mono mt-1 text-[14px] text-soda-foam"
                   >
                     {m.value}
                   </div>
@@ -141,33 +92,15 @@ export function Hero() {
 
             <div className="flex items-center gap-[14px]">
               <span
-                className="soda-label"
-                style={{ color: 'rgba(245,247,242,0.5)' }}
+                className="soda-label text-soda-foam/50"
               >
                 scroll
               </span>
               <span
-                style={{
-                  width: 22,
-                  height: 36,
-                  borderRadius: 12,
-                  border: '1px solid rgba(245,247,242,0.4)',
-                  position: 'relative',
-                  display: 'inline-block',
-                }}
+                className="w-[22px] h-9 rounded-xl border border-soda-foam/40 relative inline-block"
               >
                 <span
-                  style={{
-                    position: 'absolute',
-                    left: '50%',
-                    top: 6,
-                    width: 3,
-                    height: 8,
-                    marginLeft: -1.5,
-                    borderRadius: 2,
-                    background: '#C4E052',
-                    animation: 'scroll-dot 1.8s ease-in-out infinite',
-                  }}
+                  className="absolute left-1/2 top-1.5 w-[3px] h-2 -ml-[1.5px] rounded-sm bg-soda-lime animate-scroll-dot"
                 />
               </span>
             </div>

@@ -61,34 +61,21 @@ function InfoCard({ icon, label, primary, secondary, href }: InfoCardProps) {
         className="block"
       >
         <GlassCard
-          style={{
-            padding: 26,
-            height: '100%',
-            background: 'rgba(232,240,229,0.55)',
-            transition:
-              'transform .35s cubic-bezier(.25,.1,0,1), background .35s cubic-bezier(.25,.1,0,1)',
-          }}
+          className="p-[26px] h-full bg-soda-fizz/55 transition-[transform,background] duration-[350ms] ease-smooth"
         >
           <div className="flex items-center gap-3 mb-[18px]">
             <Icon kind={icon} />
-            <div className="soda-label" style={{ color: '#2D4A3A' }}>
+            <div className="soda-label text-soda-forest">
               {label}
             </div>
           </div>
           <div
-            className="font-display"
-            style={{
-              fontWeight: 500,
-              fontSize: 22,
-              color: '#1A3A2A',
-              letterSpacing: '-0.01em',
-            }}
+            className="font-display font-medium text-[22px] text-soda-deep tracking-tighter6"
           >
             {primary}
           </div>
           <div
-            className="font-body mt-2"
-            style={{ fontSize: 13, color: '#2D2D2D', lineHeight: 1.5 }}
+            className="font-body mt-2 text-[13px] text-soda-charcoal leading-[1.5]"
           >
             {secondary}
           </div>
@@ -113,22 +100,14 @@ function SocialLink({
       target="_blank"
       rel="noopener noreferrer"
       data-cursor="link"
-      className="flex flex-col"
-      style={{
-        padding: '10px 16px',
-        border: '1px solid rgba(184,216,200,0.5)',
-        borderRadius: 14,
-        transition: 'all .3s cubic-bezier(.25,.1,0,1)',
-        minWidth: 120,
-      }}
+      className="flex flex-col px-4 py-2.5 border border-soda-mint/50 rounded-[14px] transition-all duration-300 ease-smooth min-w-[120px]"
     >
       <span
-        className="font-display"
-        style={{ fontWeight: 500, fontSize: 14, color: '#1A3A2A' }}
+        className="font-display font-medium text-[14px] text-soda-deep"
       >
         {label}
       </span>
-      <span className="soda-label mt-0.5" style={{ color: '#9CABA2' }}>
+      <span className="soda-label mt-0.5 text-soda-mist">
         {sub}
       </span>
     </a>
@@ -139,18 +118,15 @@ export function FindUs() {
   return (
     <section
       id="sec-find"
-      style={{
-        background: '#F5F7F2',
-        padding: 'clamp(90px, 13vw, 160px) 0',
-      }}
+      className="bg-soda-foam py-[clamp(90px,13vw,160px)]"
     >
       <div className="soda-container">
         <header className="mb-14">
-          <div className="soda-label mb-[18px]" style={{ color: '#9CABA2' }}>
-            <span style={{ color: '#1A3A2A', marginRight: 14 }}>08</span>
+          <div className="soda-label mb-[18px] text-soda-mist">
+            <span className="text-soda-deep mr-[14px]">08</span>
             Find Us
           </div>
-          <h2 className="soda-display-h" style={{ color: '#1A3A2A' }}>
+          <h2 className="soda-display-h text-soda-deep">
             <FizzyText text="Pecatu, Bali." />
           </h2>
         </header>
@@ -179,37 +155,25 @@ export function FindUs() {
         </div>
 
         <ScrollReveal
-          style={{
-            borderRadius: 20,
-            overflow: 'hidden',
-            border: '1px solid rgba(184,216,200,0.5)',
-            position: 'relative',
-          }}
+          className="rounded-[20px] overflow-hidden border border-soda-mint/50 relative"
         >
           <iframe
             src={SODA_LINKS.mapEmbed}
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
-            style={{
-              width: '100%',
-              height: 'clamp(320px, 50vw, 480px)',
-              border: 0,
-              display: 'block',
-            }}
+            className="w-full h-[clamp(320px,50vw,480px)] block border-0"
             title="SODA Cafe map"
           />
         </ScrollReveal>
 
         <ScrollReveal
-          className="flex flex-wrap gap-3.5 justify-between items-center mt-8 py-5"
-          style={{ borderTop: '1px solid rgba(184,216,200,0.4)' }}
+          className="flex flex-wrap gap-3.5 justify-between items-center mt-8 py-5 border-t border-soda-mint/40"
         >
           <MagneticButton
             href={SODA_LINKS.goFood}
             target="_blank"
             rel="noopener noreferrer"
-            className="soda-pill soda-pill-lime"
-            style={{ padding: '14px 22px', fontSize: 14 }}
+            className="soda-pill soda-pill-lime px-[22px] py-[14px] text-[14px]"
           >
             Order on GoFood{' '}
             <span className="inline-block -translate-y-px">→</span>
