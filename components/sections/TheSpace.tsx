@@ -52,17 +52,12 @@ function SpaceGallery() {
   return (
     <div
       ref={wrapRef}
-      style={{ position: 'relative', height: '200vh' }}
-      className="max-lg:!h-auto"
+      className="relative h-[200vh] max-lg:!h-auto"
     >
       <div className="sticky top-0 h-screen overflow-hidden flex items-center max-lg:!static max-lg:!h-auto max-lg:!overflow-visible">
         <div
           ref={trackRef}
-          className="flex max-lg:flex-col max-lg:items-center will-change-transform"
-          style={{
-            gap: 'clamp(20px, 3vw, 48px)',
-            padding: '0 clamp(20px, 4vw, 64px)',
-          }}
+          className="flex max-lg:flex-col max-lg:items-center will-change-transform gap-[clamp(20px,3vw,48px)] px-[clamp(20px,4vw,64px)]"
         >
           {SPACE_PHOTOS.map((photo, i) => (
             <figure
@@ -82,14 +77,12 @@ function SpaceGallery() {
               />
               <figcaption className="flex justify-between items-baseline mt-3.5 px-1.5">
                 <span
-                  className="soda-label"
-                  style={{ color: '#1A3A2A' }}
+                  className="soda-label text-soda-deep"
                 >
                   № {String(i + 1).padStart(2, '0')}
                 </span>
                 <span
-                  className="soda-editorial text-right max-w-[70%]"
-                  style={{ color: '#2D2D2D', fontSize: 15 }}
+                  className="soda-editorial text-right max-w-[70%] text-soda-charcoal text-[15px]"
                 >
                   {photo.caption}
                 </span>
@@ -106,66 +99,33 @@ export function TheSpace() {
   return (
     <section
       id="sec-space"
-      style={{
-        background: '#F5F7F2',
-        padding: 'clamp(80px, 12vw, 140px) 0 0',
-      }}
+      className="bg-soda-foam pt-[clamp(80px,12vw,140px)]"
     >
       <div className="soda-container">
         <ScrollReveal
-          className="grid items-end"
-          style={{
-            gridTemplateColumns: 'auto 1fr',
-            gap: 'clamp(20px, 4vw, 60px)',
-          }}
+          className="grid items-end grid-cols-[auto_1fr] gap-[clamp(20px,4vw,60px)]"
         >
           <div>
-            <div
-              className="soda-label mb-[18px]"
-              style={{ color: '#9CABA2' }}
-            >
-              <span
-                className="font-mono mr-3.5"
-                style={{ color: '#1A3A2A' }}
-              >
+            <div className="soda-label mb-[18px] text-soda-mist">
+              <span className="font-mono mr-3.5 text-soda-deep">
                 03
               </span>
               The Space
             </div>
-            <h2
-              className="soda-display-h max-w-[760px]"
-              style={{ color: '#1A3A2A' }}
-            >
+            <h2 className="soda-display-h max-w-[760px] text-soda-deep">
               A space designed<br />to be{' '}
-              <em
-                className="soda-editorial"
-                style={{ color: '#2D4A3A' }}
-              >
+              <em className="soda-editorial text-soda-forest">
                 felt
               </em>
               .
             </h2>
           </div>
           <div className="text-right pb-1.5">
-            <div
-              className="font-mono uppercase"
-              style={{
-                fontSize: 11,
-                letterSpacing: '0.25em',
-                color: '#9CABA2',
-              }}
-            >
+            <div className="font-mono uppercase text-[11px] tracking-widestx text-soda-mist">
               &ldquo;Interior&rdquo; — the #1 word in our reviews
             </div>
-            <div
-              className="soda-display mt-2"
-              style={{
-                color: '#2D4A3A',
-                fontSize: 'clamp(2.8rem, 5vw, 4.2rem)',
-                lineHeight: 1,
-              }}
-            >
-              79<span style={{ color: '#9CABA2' }}>×</span>
+            <div className="soda-display mt-2 text-soda-forest text-[clamp(2.8rem,5vw,4.2rem)] leading-none">
+              79<span className="text-soda-mist">×</span>
             </div>
           </div>
         </ScrollReveal>
